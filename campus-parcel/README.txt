@@ -60,18 +60,18 @@ NOTE ON PARCEL FEATURES
 Demo parcels and quick-commerce deliveries have been implemented and pre-loaded
 into localStorage with realistic examples for all roles:
 - Student (Aarav Sharma - 12345678):
-  * UniMall Parcels: Amazon (Mouse, Locker L-14, OTP 582910), Flipkart (Textbook, Rack B-03, OTP 319402)
-  * Quick-Commerce Deliveries: Blinkit (At Main Gate #1, Pass QC-8419), Zepto (On the way, Pass QC-3912)
+  * UniMall Parcels: Amazon (Mouse, Locker L-14, Token 5829), Flipkart (Textbook, Rack B-03, Token 3194)
+  * Quick-Commerce Deliveries: Blinkit (At Main Gate #1, Token 8419), Zepto (On the way, Token 3912)
   * Delivery History: Past collected Amazon, Myntra, BlueDart & Swiggy deliveries
   * Register Quick Delivery form generates new gate passes instantly.
   * Active notifications bell badge shows ready pickups and gate alerts.
 - UniMall Operator (UNIMALL01):
-  * Parcel intake registration with auto OTP generation.
+  * Parcel intake registration with auto 4-digit token generation.
   * Searchable & filterable E-Commerce Parcel Board.
-  * Instant counter collection verification by OTP, Student ID, or Tracking #.
+  * Instant counter collection verification by 4-digit Token, Student ID, or Tracking #.
 - Security Guard (GUARD01):
   * Real-time gate delivery arrivals with "Mark Arrived" and student contact.
-  * Gate Pass verification form (by QC code or Student ID) to hand over orders.
+  * Gate Pass verification form (by 4-digit token or Student ID) to hand over orders.
   * Comprehensive gate log records.
 - "Reset Demo Data" button available on dashboards to restore initial samples.
 

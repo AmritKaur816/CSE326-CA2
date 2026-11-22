@@ -293,7 +293,7 @@
               '<span class="meta-val" style="color: var(--emerald-dark);">' + p.shelf + '</span>' +
             '</div>' +
             '<div class="meta-item">' +
-              '<span class="meta-label">Pickup OTP (Show to Operator)</span>' +
+              '<span class="meta-label">4-Digit Pickup Token (Show to Operator)</span>' +
               '<div class="pickup-highlight">' +
                 '<span class="parcel-otp-pill">' + p.pickupCode + '</span>' +
               '</div>' +
@@ -356,7 +356,7 @@
               '<span class="meta-val">' + q.gate + ' &bull; ' + q.riderName + '</span>' +
             '</div>' +
             '<div class="meta-item">' +
-              '<span class="meta-label">Gate Pass Code (Token)</span>' +
+              '<span class="meta-label">4-Digit Gate Pass Token</span>' +
               '<div class="pickup-highlight">' +
                 '<span class="parcel-otp-pill">' + q.passCode + '</span>' +
               '</div>' +
@@ -497,15 +497,15 @@
               '<div><span style="font-size: 0.8rem; color: var(--grey); display: block;">Storage Location</span><strong style="color: var(--emerald-dark);">' + p.shelf + '</strong></div>' +
               '<div><span style="font-size: 0.8rem; color: var(--grey); display: block;">Arrived At</span><span>' + p.arrivedDate + '</span></div>' +
               '<div>' +
-                '<span style="font-size: 0.8rem; color: var(--grey); display: block;">Pickup OTP</span>' +
+                '<span style="font-size: 0.8rem; color: var(--grey); display: block;">4-Digit Pickup Token</span>' +
                 (isReady ?
-                  '<span class="parcel-otp" title="Show this code to UniMall operator">' + p.pickupCode + '</span>' :
+                  '<span class="parcel-otp" title="Show this 4-digit token to UniMall operator">' + p.pickupCode + '</span>' :
                   '<span style="color: var(--grey); font-size: 0.9rem;">Collected on ' + (p.collectedDate || 'earlier') + '</span>') +
               '</div>' +
             '</div>' +
             (isReady ?
               '<div style="background: var(--cream); padding: 0.6rem 0.85rem; border-radius: 6px; font-size: 0.85rem; color: var(--grey); display: flex; align-items: center; gap: 0.5rem;">' +
-                '<span style="color: var(--forest); font-weight: 600;">Pickup Instructions:</span> Visit UniMall Counter &rarr; provide code <strong>' + p.pickupCode + '</strong> or your Student ID.' +
+                '<span style="color: var(--forest); font-weight: 600;">Pickup Instructions:</span> Visit UniMall Counter &rarr; provide 4-digit token <strong>' + p.pickupCode + '</strong> or your Student ID.' +
               '</div>' : '') +
           '</div>';
       });
@@ -575,7 +575,7 @@
       var items = document.getElementById("qcItems").value.trim();
 
       var passNum = Math.floor(1000 + Math.random() * 9000);
-      var newPassCode = "QC-" + passNum;
+      var newPassCode = passNum.toString();
       var newId = "QC-" + (Date.now() % 100000);
 
       var newDelivery = {
@@ -601,7 +601,7 @@
 
       addQuickDelivery(newDelivery);
 
-      msg.innerHTML = '<strong>Success!</strong> Delivery registered. Gate Pass Code: <strong style="font-size: 1.15rem; color: var(--forest); background: var(--cream); padding: 0.2rem 0.5rem; border-radius: 4px;">' + newPassCode + '</strong>. Gate guards will verify this code when the rider arrives.';
+      msg.innerHTML = '<strong>Success!</strong> Delivery registered. 4-Digit Gate Pass Token: <strong style="font-size: 1.15rem; color: var(--forest); background: var(--cream); padding: 0.2rem 0.5rem; border-radius: 4px;">' + newPassCode + '</strong>. Gate guards will verify this 4-digit token when the rider arrives.';
       msg.hidden = false;
       form.reset();
 
@@ -829,7 +829,7 @@
     mount.innerHTML =
       '<div class="card">' +
         '<h2>Register E-Commerce Parcel Arrival</h2>' +
-        '<p>Log an incoming courier package received at the UniMall counter. An automated pickup OTP will be generated for the student.</p>' +
+        '<p>Log an incoming courier package received at the UniMall counter. An automated 4-digit pickup token will be generated for the student.</p>' +
         '<div id="opRegMsg" class="form-success" hidden></div>' +
         '<form id="operatorRegisterForm" style="margin-top: 1.25rem;">' +
           '<div class="form-grid">' +
@@ -861,7 +861,7 @@
             '</label>' +
           '</div>' +
           '<div style="margin-top: 1.5rem; display: flex; gap: 0.75rem;">' +
-            '<button type="submit" class="btn btn-primary">Save Parcel & Generate Pickup OTP</button>' +
+            '<button type="submit" class="btn btn-primary">Save Parcel & Generate 4-Digit Pickup Token</button>' +
             '<button type="reset" class="btn btn-ghost">Clear Form</button>' +
           '</div>' +
         '</form>' +
@@ -891,7 +891,7 @@
       var shelf = document.getElementById("opRegShelf").value.trim();
       var desc = document.getElementById("opRegDesc").value.trim();
 
-      var randomOtp = Math.floor(100000 + Math.random() * 900000).toString();
+      var randomOtp = Math.floor(1000 + Math.random() * 9000).toString();
       var newPkgId = "PKG-" + (1000 + Math.floor(Math.random() * 9000));
 
       var newParcel = {
@@ -912,7 +912,7 @@
 
       addParcel(newParcel);
 
-      msg.innerHTML = '<strong>Parcel Registered!</strong> Assigned ID: <code>' + newPkgId + '</code> &bull; Shelf: <strong>' + shelf + '</strong> &bull; Generated OTP: <strong style="font-size: 1.15rem; color: var(--forest); background: var(--cream); padding: 0.2rem 0.5rem; border-radius: 4px;">' + randomOtp + '</strong>';
+      msg.innerHTML = '<strong>Parcel Registered!</strong> Assigned ID: <code>' + newPkgId + '</code> &bull; Shelf: <strong>' + shelf + '</strong> &bull; Generated 4-Digit Token: <strong style="font-size: 1.15rem; color: var(--forest); background: var(--cream); padding: 0.2rem 0.5rem; border-radius: 4px;">' + randomOtp + '</strong>';
       msg.hidden = false;
       form.reset();
 
@@ -990,7 +990,7 @@
                 '<th>Carrier / Tracking</th>' +
                 '<th>Contents</th>' +
                 '<th>Shelf Location</th>' +
-                '<th>Pickup OTP</th>' +
+                '<th>4-Digit Pickup Token</th>' +
                 '<th>Status</th>' +
                 '<th>Action</th>' +
               '</tr>' +
@@ -1053,10 +1053,10 @@
     mount.innerHTML =
       '<div class="card">' +
         '<h2>Verify Parcel Collection at Counter</h2>' +
-        '<p>Enter the 6-digit Pickup OTP, Student ID, or Tracking Number provided by the student to verify and complete hand-over.</p>' +
+        '<p>Enter the 4-digit Pickup Token, Student ID, or Tracking Number provided by the student to verify and complete hand-over.</p>' +
         '<div style="max-width: 500px; margin-top: 1.25rem;">' +
           '<div style="display: flex; gap: 0.5rem;">' +
-            '<input type="text" id="verifyLookupInput" placeholder="Enter 6-digit OTP, Student ID or Tracking #" style="font-size: 1.05rem;">' +
+            '<input type="text" id="verifyLookupInput" placeholder="Enter 4-digit Token, Student ID or Tracking #" style="font-size: 1.05rem;">' +
             '<button type="button" class="btn btn-primary" id="verifySearchBtn">Search</button>' +
           '</div>' +
         '</div>' +
@@ -1070,7 +1070,7 @@
     function doSearch() {
       var query = input.value.trim().toUpperCase();
       if (!query) {
-        resMount.innerHTML = '<p class="form-error">Please enter an OTP, Student ID, or Tracking Number to verify.</p>';
+        resMount.innerHTML = '<p class="form-error">Please enter a 4-digit Token, Student ID, or Tracking Number to verify.</p>';
         return;
       }
 
@@ -1085,7 +1085,7 @@
       if (matches.length === 0) {
         resMount.innerHTML =
           '<div class="alert-box" style="background: var(--danger-bg); color: var(--danger); padding: 1rem; border-radius: 8px;">' +
-            'No parcel found matching "<strong>' + query + '</strong>". Please check the OTP or Student ID.' +
+            'No parcel found matching "<strong>' + query + '</strong>". Please check the 4-digit Token or Student ID.' +
           '</div>';
         return;
       }
@@ -1106,7 +1106,7 @@
               '<div><span style="font-size: 0.8rem; color: var(--grey); display: block;">Carrier</span><strong>' + p.carrier + '</strong></div>' +
               '<div><span style="font-size: 0.8rem; color: var(--grey); display: block;">Tracking #</span><code>' + p.trackingNumber + '</code></div>' +
               '<div><span style="font-size: 0.8rem; color: var(--grey); display: block;">Shelf / Locker</span><strong style="color: var(--emerald-dark); font-size: 1.05rem;">' + p.shelf + '</strong></div>' +
-              '<div><span style="font-size: 0.8rem; color: var(--grey); display: block;">Pickup OTP</span><span class="parcel-otp">' + p.pickupCode + '</span></div>' +
+              '<div><span style="font-size: 0.8rem; color: var(--grey); display: block;">4-Digit Pickup Token</span><span class="parcel-otp">' + p.pickupCode + '</span></div>' +
             '</div>' +
             '<div style="margin-top: 1rem;">' +
               (isReady ?
@@ -1292,10 +1292,10 @@
     mount.innerHTML =
       '<div class="card">' +
         '<h2>Verify Gate Pass Collection</h2>' +
-        '<p>When the student comes to the gate to collect their quick commerce order, enter their Gate Pass Code (e.g. <code>QC-8419</code>) or Student ID.</p>' +
+        '<p>When the student comes to the gate to collect their quick commerce order, enter their 4-digit Gate Token (e.g. <code>8419</code>) or Student ID.</p>' +
         '<div style="max-width: 500px; margin-top: 1.25rem;">' +
           '<div style="display: flex; gap: 0.5rem;">' +
-            '<input type="text" id="guardVerifyInput" placeholder="Enter Gate Pass (e.g. QC-8419) or Student ID" style="font-size: 1.05rem;">' +
+            '<input type="text" id="guardVerifyInput" placeholder="Enter 4-digit Gate Token or Student ID" style="font-size: 1.05rem;">' +
             '<button type="button" class="btn btn-primary" id="guardSearchBtn">Verify Pass</button>' +
           '</div>' +
         '</div>' +
@@ -1309,13 +1309,16 @@
     function doSearch() {
       var query = input.value.trim().toUpperCase();
       if (!query) {
-        resMount.innerHTML = '<p class="form-error">Please enter a Gate Pass Code or Student ID.</p>';
+        resMount.innerHTML = '<p class="form-error">Please enter a 4-digit Gate Token or Student ID.</p>';
         return;
       }
 
       var deliveries = getQuickDeliveries();
       var matches = deliveries.filter(function (q) {
+        var cleanPass = q.passCode.toUpperCase().replace("QC-", "");
+        var cleanQuery = query.replace("QC-", "");
         return (q.passCode.toUpperCase() === query) ||
+               (cleanPass === cleanQuery) ||
                (q.studentId.toUpperCase() === query) ||
                (q.id.toUpperCase() === query);
       });
@@ -1323,7 +1326,7 @@
       if (matches.length === 0) {
         resMount.innerHTML =
           '<div class="alert-box" style="background: var(--danger-bg); color: var(--danger); padding: 1rem; border-radius: 8px;">' +
-            'No quick delivery found for pass "<strong>' + query + '</strong>".' +
+            'No quick delivery found for token "<strong>' + query + '</strong>".' +
           '</div>';
         return;
       }

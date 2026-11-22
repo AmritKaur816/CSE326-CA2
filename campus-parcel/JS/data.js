@@ -58,7 +58,7 @@ var DEFAULT_PARCELS = [
     shelf: "Locker L-14",
     receivedDate: "14 Nov 2026, 09:15 AM",
     arrivedDate: "14 Nov 2026, 09:30 AM",
-    pickupCode: "582910",
+    pickupCode: "5829",
     status: "Ready for Pickup",
     collectedDate: null,
     verifiedBy: null
@@ -73,7 +73,7 @@ var DEFAULT_PARCELS = [
     shelf: "Rack B-03",
     receivedDate: "14 Nov 2026, 10:00 AM",
     arrivedDate: "14 Nov 2026, 10:15 AM",
-    pickupCode: "319402",
+    pickupCode: "3194",
     status: "Ready for Pickup",
     collectedDate: null,
     verifiedBy: null
@@ -88,7 +88,7 @@ var DEFAULT_PARCELS = [
     shelf: "Rack A-08",
     receivedDate: "13 Nov 2026, 03:20 PM",
     arrivedDate: "13 Nov 2026, 03:40 PM",
-    pickupCode: "740192",
+    pickupCode: "7401",
     status: "Collected",
     collectedDate: "13 Nov 2026, 05:20 PM",
     verifiedBy: "Meera Kapoor (UNIMALL01)"
@@ -103,7 +103,7 @@ var DEFAULT_PARCELS = [
     shelf: "Locker L-02",
     receivedDate: "12 Nov 2026, 10:30 AM",
     arrivedDate: "12 Nov 2026, 11:00 AM",
-    pickupCode: "629014",
+    pickupCode: "6290",
     status: "Collected",
     collectedDate: "12 Nov 2026, 01:15 PM",
     verifiedBy: "Meera Kapoor (UNIMALL01)"
@@ -118,7 +118,7 @@ var DEFAULT_PARCELS = [
     shelf: "Rack C-05",
     receivedDate: "14 Nov 2026, 08:25 AM",
     arrivedDate: "14 Nov 2026, 08:45 AM",
-    pickupCode: "882103",
+    pickupCode: "8821",
     status: "Ready for Pickup",
     collectedDate: null,
     verifiedBy: null
@@ -133,7 +133,7 @@ var DEFAULT_PARCELS = [
     shelf: "Rack A-02",
     receivedDate: "14 Nov 2026, 10:30 AM",
     arrivedDate: "14 Nov 2026, 10:50 AM",
-    pickupCode: "194827",
+    pickupCode: "1948",
     status: "Ready for Pickup",
     collectedDate: null,
     verifiedBy: null
@@ -148,7 +148,7 @@ var DEFAULT_PARCELS = [
     shelf: "Locker L-08",
     receivedDate: "13 Nov 2026, 03:50 PM",
     arrivedDate: "13 Nov 2026, 04:10 PM",
-    pickupCode: "405819",
+    pickupCode: "4058",
     status: "Collected",
     collectedDate: "13 Nov 2026, 06:05 PM",
     verifiedBy: "Meera Kapoor (UNIMALL01)"
@@ -171,7 +171,7 @@ var DEFAULT_QUICK_DELIVERIES = [
     riderPhone: "9812345678",
     riderVehicle: "PB 08 AB 4219 (Hero Splendor)",
     status: "At Main Gate",
-    passCode: "QC-8419",
+    passCode: "8419",
     requestedAt: "14 Nov 2026, 11:15 AM",
     arrivedAtGate: "14 Nov 2026, 11:28 AM",
     collectedAt: null,
@@ -191,7 +191,7 @@ var DEFAULT_QUICK_DELIVERIES = [
     riderPhone: "9823456789",
     riderVehicle: "PB 08 CD 7192 (Honda Activa)",
     status: "On the way",
-    passCode: "QC-3912",
+    passCode: "3912",
     requestedAt: "14 Nov 2026, 11:25 AM",
     arrivedAtGate: null,
     collectedAt: null,
@@ -211,7 +211,7 @@ var DEFAULT_QUICK_DELIVERIES = [
     riderPhone: "9834567890",
     riderVehicle: "PB 08 EF 8820 (Bajaj Pulsar)",
     status: "Collected",
-    passCode: "QC-1094",
+    passCode: "1094",
     requestedAt: "13 Nov 2026, 09:10 PM",
     arrivedAtGate: "13 Nov 2026, 09:24 PM",
     collectedAt: "13 Nov 2026, 09:35 PM",
@@ -231,7 +231,7 @@ var DEFAULT_QUICK_DELIVERIES = [
     riderPhone: "9845678901",
     riderVehicle: "PB 08 GH 1144",
     status: "At Main Gate",
-    passCode: "QC-5521",
+    passCode: "5521",
     requestedAt: "14 Nov 2026, 11:20 AM",
     arrivedAtGate: "14 Nov 2026, 11:32 AM",
     collectedAt: null,
@@ -262,6 +262,36 @@ var QUICK_DELIVERY_KEY = "campusQuickDelivs"; // localStorage: quick-commerce or
     var rawSess = sessionStorage.getItem(SESSION_KEY);
     if (rawSess && rawSess.indexOf("12601271") !== -1) {
       sessionStorage.setItem(SESSION_KEY, rawSess.replace(/"12601271"/g, '"12345678"'));
+    }
+
+    // Auto-migrate tokens to 4 digits only
+    var rawParcelsVal = localStorage.getItem(PARCEL_KEY);
+    if (rawParcelsVal) {
+      var pList = JSON.parse(rawParcelsVal);
+      var pChanged = false;
+      for (var pi = 0; pi < pList.length; pi++) {
+        if (pList[pi].pickupCode && pList[pi].pickupCode.length > 4) {
+          pList[pi].pickupCode = pList[pi].pickupCode.slice(0, 4);
+          pChanged = true;
+        }
+      }
+      if (pChanged) {
+        localStorage.setItem(PARCEL_KEY, JSON.stringify(pList));
+      }
+    }
+    var rawQuickVal = localStorage.getItem(QUICK_DELIVERY_KEY);
+    if (rawQuickVal) {
+      var qList = JSON.parse(rawQuickVal);
+      var qChanged = false;
+      for (var qi = 0; qi < qList.length; qi++) {
+        if (qList[qi].passCode && qList[qi].passCode.indexOf("QC-") === 0) {
+          qList[qi].passCode = qList[qi].passCode.replace("QC-", "");
+          qChanged = true;
+        }
+      }
+      if (qChanged) {
+        localStorage.setItem(QUICK_DELIVERY_KEY, JSON.stringify(qList));
+      }
     }
   } catch (e) {}
 })();
