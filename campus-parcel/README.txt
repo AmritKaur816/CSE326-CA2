@@ -84,4 +84,7 @@ TEST 10 Dropdown: click the top-right profile icon -> My Profile and
 TEST 11 Profile editing: My Profile -> Edit Profile -> change hostel,
         block, room -> Save -> refresh -> changes remain; ID unchanged.
 TEST 12 Logout: Log Out -> confirm -> login page shows; dashboard access
-        is denied; log in again and saved data is still there.
+        is denied ; login again and saved data will be still there.
+*Campus parcel Management
+
+
